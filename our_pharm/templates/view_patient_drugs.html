@@ -1,0 +1,62 @@
+{% extends 'base_template.html'%} {% block page_title %}
+<h5>{{title}}</h5>
+{% endblock page_title %} {% block main_content %}
+
+{% load static %}
+
+<html>
+    <head>
+        <link rel="stylesheet" href="{% static 'css/styles.css'%}">
+    <title>View Patient Drugs</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <h1>Patient Drugs</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>medicine</th>
+                <th>frequency</th>
+                <th>start_date</th>
+                <th>end_date</th>
+                <th>status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in patient_drugs %}
+            <tr>
+                <td>{{ entry.patient.name }}</td>
+                <td>{{ entry.medicine.name }}</td>
+                <td>{{ entry.frequency }}</td>
+                <td>{{ entry.start_date }}</td>
+                <td>{{ entry.end_date }}</td>
+                <td>{{ entry.status }}</td>
+                <td>
+                    <form action="{% url 'delete_patient_drug' entry.id %}" method="post">
+                        {% csrf_token %}
+                        <button  class="btn btn-danger" type="submit" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+{% endblock main_content %}
+
+

@@ -1,0 +1,44 @@
+{% extends 'base_template.html'%} {% block page_title %}
+<h5>{{title}}</h5>
+{% endblock page_title %} {% block main_content %}
+
+{% load static %}
+
+<html>
+    <head>
+        <link rel="stylesheet" href="{% static 'css/styles.css'%}">
+        </head>
+        <body>
+            <h3>Add PHARMCE</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="name"> Name:</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="category">category:</label>
+            <input type="text" class="form-control" id="category" name="category" required>
+        </div>
+        <div class="form-group">
+            <label for="Stock">Stock:</label>  <!-- تأكد من إضافة هذا الحقل -->
+            <input type="number" class="form-control"name="stock" required>
+        </div>
+        <div class="form-group">
+            <label for="price">Price:</label>
+            <input type="number" class="form-control" id="price" name="price" required>
+        </div>
+        <div class="form-group">
+            <label for="quantity">Quantity:</label>
+            <input type="number" class="form-control" id="quantity" name="quantity" required>
+        </div>
+        <div class="form-group">
+            <label for="expiry_date">Expiry Date:</label>
+            <input type="date" class="form-control" id="expiry_date" name="expiry_date" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Add Medicine</button>
+    </form>
+</body>
+</html>
+{% endblock main_content %}

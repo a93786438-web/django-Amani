@@ -1,0 +1,119 @@
+{% load static %}
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="" class="brand-link ml-2">
+        <img src="{% static 'images\admin.png'%}" alt="" width="36" height="36" class=" img-circle elevation-3" style="opacity: .8">
+        <span class="brand-text font-weight-light mt-1 ml-3 mmust">pharmacy</span>
+    </a>
+
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <!-- Sidebar user (optional) -->
+        <div class="user-panel mr-3">
+            <div class="pull-left image sm-submenu-with-image a ml-2 ">
+                <img src="{% static 'images\admin.png'%}" class="img-circle mt-2" width="36" height="36" alt="User Image">
+                <br>
+            </div>
+            <div class="pull-left info">
+                <p>{{user.username}}</p>
+                <a href="#"><i class="fa fa-circle text-success "></i> Online</a>
+            </div>
+        </div>
+
+
+        <!-- Sidebar Menu -->
+        <nav class="mt-2">
+            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+
+                <li class="nav-item">
+                    <a href="{% url  'admin_dashboard' %}" class="nav-link">
+                        <i class="fas fa-tachometer-alt mr-2"></i>
+                        <p>
+                            Dashboard
+                        </p>
+                    </a>
+                </li>
+
+
+                    <li class="nav-item pl-2">
+                        <a href=" {% url 'add_medicine'%}"  class="nav-link">
+                            <i class="fas fa-user-plus"></i>
+                            <p class="pl-2">add medicine</p>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-item pl-2">
+                        <a href=" {% url 'manage_medicine'%}"  class="nav-link">
+                            <i class="fas fa-th"></i>
+                            <p class="pl-2">Manage medicine</p>
+                        </a>
+                    </li>
+
+
+
+
+                    
+
+                        <li class="nav-item pl-2">
+                            <a href=" {% url 'add_patient'%}" class="nav-link">
+                                <i class="fas fa-user-plus"></i>
+                                <p class="pl-2">add Patient</p>
+                            </a>
+                        </li>
+                        <li class="nav-item pl-2">
+                            <a href="{%url 'patient_list'%}" class="nav-link">
+                                <i class="fas fa-th"></i>
+                                <p class="pl-2">Manage Patient</p>
+                            </a>
+                        </li>
+
+                   
+                </li>
+                
+
+                
+                        <li class="nav-item pl-2">
+                            <a href=" {% url 'add_pharmacist' %}"  class="nav-link">
+                                <i class="fas fa-user-plus"></i>
+                                <p class="pl-2">add Pharmacist</p>
+                            </a>
+                        </li>
+                        <li class="nav-item pl-2">
+                            <a href="{% url 'pharmacist_list' %}" class="nav-link">
+                                <i class="fas fa-th"></i>
+                                <p class="pl-2">Manage Pharmacist</p>
+                            </a>
+                        </li>
+   
+
+
+                        <li class="nav-item pl-2">
+                            <a href=" {% url 'add_patient_drug' %}"  class="nav-link">
+                                <i class="fas fa-user-plus"></i>
+                                <p class="pl-2">add patient_drug</p>
+                            </a>
+                        </li>
+                        <li class="nav-item pl-2">
+                            <a href="{% url 'view_patient_drugs' %}" class="nav-link">
+                                <i class="fas fa-th"></i>
+                                <p class="pl-2">Manage patient_drug</p>
+                            </a>
+                        </li>
+                   
+                
+                    
+
+
+
+
+   
+
+            </ul>
+        </nav>
+        <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+</aside>
+
+

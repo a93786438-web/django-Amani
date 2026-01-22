@@ -1,0 +1,26 @@
+{% extends 'base_template.html'%} {% block page_title %}
+<h5>{{title}}</h5>
+{% endblock page_title %} {% block main_content %}
+
+{% load static %}
+
+   <html>
+<head>
+<title>Add Patient</title>
+ <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body class="container">
+    <h1>Add New Patient</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Save</button>
+        <a href="{% url 'patient_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</body>
+</html>
+{% endblock main_content %}
+
+
+

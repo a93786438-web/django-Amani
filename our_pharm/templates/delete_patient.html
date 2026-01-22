@@ -1,0 +1,26 @@
+{% extends 'base_template.html'%} {% block page_title %}
+<h5>{{title}}</h5>
+{% endblock page_title %} {% block main_content %}
+
+{% load static %}
+
+   <html>
+<head>
+    <link rel="stylesheet" href="{% static 'css/styles.css'%}">
+
+</head>
+<body>
+    <div class="container">
+    <h1>Are you sure you want to delete {{ patient.name }}?</h1>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+
+    <a href="{% url 'patient_list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+</div>
+</body>
+</html>
+{% endblock main_content %}
+
+

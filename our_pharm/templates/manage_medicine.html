@@ -1,0 +1,52 @@
+{% extends 'base_template.html'%} {% block page_title %}
+<h5>{{title}}</h5>
+{% endblock page_title %} {% block main_content %}
+
+{% load static %}
+
+<html>
+    <head>
+        <link rel="stylesheet" href="{% static 'css/manage_medicine.css'%}">
+        <div class="search-bar">
+            <form method="get" action="{% url 'manage_medicine' %}">
+                <input type="text" name="search" class="search-input" placeholder="Search by name" value="{{ request.GET.search }}">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+            
+        </div>
+    <a href="{% url 'add_medicine' %}" class="btn btn-primary mb-3">Add Medicine</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Stock</th> 
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Expiry Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for medicine in medicines %}
+            <tr>
+                <td>{{ medicine.id }}</td>
+                <td>{{ medicine.name }}</td>
+                <td>{{ medicine.category }}</td>
+                <td>{{ medicine.stock }}</td>
+                <td>{{ medicine.price }}</td>
+                <td>{{ medicine.quantity }}</td>
+                <td>{{ medicine.expiry_date }}</td>
+                <td>
+                    <a href="{% url 'delete_medicine' medicine.id %}" class="btn btn-danger">Delete</a>
+                </td>
+                
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+{% endblock main_content %}

@@ -1,0 +1,80 @@
+{% extends 'base_template.html'%} {% block page_title %}
+<h5>{{title}}</h5>
+{% endblock page_title %} {% block main_content %}
+
+{% load static %}
+
+<html>
+    <head>
+        <link rel="stylesheet" href="{% static 'css/styles.css'%}">
+    
+    </head>
+    <body >
+<div class="container">
+    <div class="search-bar">
+        <form method="get" action="{% url 'patient_list' %}">
+            <input type="text" name="search" class="search-input" placeholder="Search by name" value="{{ request.GET.search }}">
+            <button type="submit" class="search-button">Search</button>
+        </form>
+        
+    </div>
+    <div class="table-header">
+        <h1>Patients Records</h1>
+
+        
+        <!-- زر إضافة مريض جديد -->
+        <a href="{% url 'add_patient' %}" class="add-button">+ Add Patient</a>
+    </div>
+    <table >
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient FullName</th>
+                <th>age</th>
+                <th>address</th>
+               
+                <th>phone</th>   
+                <th>email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody >
+            {% for patient in patients %}
+            <tr>
+                <td>{{ patient.id }}</td>
+                <td>{{ patient.name }}</td>
+                <td>{{ patient.age }}</td>
+                <td>{{ patient.address }}</td>
+                
+                <td>{{ patient.phone }}</td>
+                <td>{{ patient.email }}</td>
+                <td class="td1">
+                    <div class="action-buttons">
+                        <!-- زر تعديل -->
+                        <a class="edit" href="{% url 'edit_patient' patient.id %}">Edit</a>
+                        <!-- زر حذف -->
+                        <form action="{% url 'delete_patient' patient.id %}" method="post" onsubmit="return confirmDelete();" style="display:inline;">
+                            {% csrf_token %}
+                            <button class="delete">Delete</button>
+                        </form>
+                    </div>
+
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
+{% endblock main_content %}
+
+
+
+
+
+
+
+
+

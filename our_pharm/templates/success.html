@@ -1,0 +1,7 @@
+{% extends 'base_template.html'%} {% block page_title %}
+<h5>{{title}}</h5>
+{% endblock page_title %} {% block main_content %}
+
+    <h1>Data saved successfully!</h1>
+    <a href="{% url 'add_patient_drug' %}" class="add-button">Back to Form</a>
+    {% endblock main_content %}
